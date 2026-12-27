@@ -1,0 +1,46 @@
+name: CI
+on:
+    push:
+        branches:
+            - test
+jobs:
+    frontend:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout the code
+              uses: actions/chekout@v7
+            - name: setup the nodejs
+              uses: actions/setup-node@v6
+              with:
+                node-version: 24
+            - name: install npm packages
+              run: npm ci || npm install
+              working-directory: frontend
+            #linting the code
+            - name: lint the frontend
+              run: npm run lint
+              working-directory: frontend
+            # testing the code
+            - name: testing the frontend
+              run: npm run test
+              working-directory: frontend
+    backend:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout the code
+              uses: actions/chekout@v7
+            - name: setup the nodejs
+              uses: actions/setup-node@v6
+              with:
+                node-version: 24
+            - name: install npm packages
+              run: npm ci || npm install
+              working-directory: frontend
+            #linting the code
+            - name: lint the frontend
+              run: npm run lint
+              working-directory: frontend
+            # testing the code
+            - name: testing the frontend
+              run: npm run test
+              working-directory: frontend
