@@ -1,0 +1,21 @@
+name: CD
+on: 
+  workflow_call: 
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v7
+      - name: copy example env to main env
+        run: cp .env.example .env
+      - name: setup the Docker [login]
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Deploy the Docker container with docker compose
+        run: |
+            docker compose pull
+            docker compose down
+            docker compose up -d
