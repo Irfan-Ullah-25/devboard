@@ -24,6 +24,11 @@ jobs:
             - name: testing the frontend
               run: npm run test
               working-directory: frontend
+            - name: setup the Docker [login]
+              uses: docker/login-action@v4
+              with:
+                username: ${{ vars.DOCKERHUB_USERNAME }}
+                password: ${{ secrets.DOCKERHUB_TOKEN }}
     backend:
         runs-on: ubuntu-latest
         steps:
@@ -44,3 +49,8 @@ jobs:
             - name: testing the frontend
               run: npm run test
               working-directory: frontend
+            - name: setup the Docker [login]
+              uses: docker/login-action@v4
+              with:
+                username: ${{ vars.DOCKERHUB_USERNAME }}
+                password: ${{ secrets.DOCKERHUB_TOKEN }}
